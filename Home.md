@@ -5,6 +5,5 @@
 - [Narrative Goldmine](https://narrativegoldmine.com/#/page/agentic%20alliance)
 
 
-### Sub-Projects
+[[Sub_Projects]]
 
-- [WebXR Graph Visualization of Logseq Knowledge Graphs with RAGFlow Integration](https://github.com/jjohare/logseqSpringThing)

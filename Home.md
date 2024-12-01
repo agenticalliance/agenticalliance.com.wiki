@@ -6,5 +6,7 @@
 
 ---
 
-[[Sub_Projects]]
+## Other Pages
+
+| [[Sub_Projects]] | [[Lists]] |
 

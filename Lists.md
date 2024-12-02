@@ -10,3 +10,7 @@
 
 - [Awesome Multi-Agent Papers](https://github.com/kyegomez/awesome-multi-agent-papers)
 - [Awesome Papers Autonomous Agent](https://github.com/lafmdp/Awesome-Papers-Autonomous-Agent)
+
+## Awesome Robotic
+
+- [Awesome Robotic Tooling](https://github.com/Ly0n/awesome-robotic-tooling)

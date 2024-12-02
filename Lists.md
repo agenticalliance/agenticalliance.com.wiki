@@ -14,6 +14,7 @@
 
 ## Awesome Robotic
 
+- [Chat GPT Prompts](https://github.com/f/awesome-chatgpt-prompts)
 - [Robotic Tooling](https://github.com/Ly0n/awesome-robotic-tooling)
 
 ## Awesome Prompts

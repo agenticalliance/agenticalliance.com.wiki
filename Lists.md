@@ -22,3 +22,7 @@
 - [Chat GPT Prompts](https://github.com/f/awesome-chatgpt-prompts)
 - [Lang GPT](https://github.com/langgptai/LangGPT)
 - [Prompt Engineering](https://github.com/promptslab/Awesome-Prompt-Engineering)
+
+---
+
+| [Search](https://awesome.ecosyste.ms/)|

@@ -25,4 +25,4 @@
 
 ---
 
-| [Search](https://awesome.ecosyste.ms/)|
+| [Search](https://awesome.ecosyste.ms/) |

@@ -4,3 +4,4 @@
 - [Awesome AI Agents](https://github.com/e2b-dev/awesome-ai-agents)
 - [Awesome AI](https://github.com/re50urces/Awesome-AI)
 - [Awesome Multi-Agent Papers](https://github.com/kyegomez/awesome-multi-agent-papers)
+- [Awesome Artificial Intelligence](https://github.com/owainlewis/awesome-artificial-intelligence)

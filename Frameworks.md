@@ -4,4 +4,4 @@
 
 ## Other
 
-- https://github.com/dottxt-ai/outlines/ - Outliner - Structured Text Generation
+- https://github.com/dottxt-ai/outlines/ - Outlines - Structured Text Generation

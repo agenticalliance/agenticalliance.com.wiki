@@ -4,4 +4,4 @@
 
 ## Other
 
-- https://github.com/dottxt-ai/outlines/ - Outlines - Structured Text Generation
+- https://github.com/dottxt-ai/outlines/ - Outlines - [Cookbook](https://dottxt-ai.github.io/outlines/latest/cookbook/) - Structured Text Generation

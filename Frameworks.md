@@ -1,6 +1,6 @@
 ## Meta Agent Frameworks
 
-- [https://github.com/MervinPraison/PraisonAI](Praison)
+- [Praison AI](https://github.com/MervinPraison/PraisonAI)
 
 ## Rust
 

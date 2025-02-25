@@ -8,6 +8,7 @@
 - [LLM Powered Agent](https://github.com/hyp1231/awesome-llm-powered-agent)
 - [AI for LAM](https://github.com/AI4LAM/awesome-ai4lam)
 - [AI Coding](https://github.com/wsxiaoys/awesome-ai-coding)
+- [Generative AI](https://github.com/steven2358/awesome-generative-ai)
 
 ## Awesome Papers
 

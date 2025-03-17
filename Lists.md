@@ -9,6 +9,7 @@
 - [AI for LAM](https://github.com/AI4LAM/awesome-ai4lam)
 - [AI Coding](https://github.com/wsxiaoys/awesome-ai-coding)
 - [Generative AI](https://github.com/steven2358/awesome-generative-ai)
+- [Web Agents](https://github.com/steel-dev/awesome-web-agents)
 
 ## Awesome Papers
 

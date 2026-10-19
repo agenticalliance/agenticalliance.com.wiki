@@ -8,6 +8,7 @@ This glossary defines terms that are common in agentic AI, as used in October 20
 
 - **A2A (Agent2Agent Protocol):** An open protocol for communication and task delegation between independent agents, which may be built on different frameworks. Introduced by Google in April 2025 and now hosted by the Linux Foundation. Agents advertise their capabilities in an *Agent Card*. [Specification](https://a2a-protocol.org/) · see [Protocols](Protocols)
 - **Agent:** Most commonly, an LLM that runs tools in a loop to achieve a goal, deciding its own next steps. Definitions vary widely. See [Agent](Agent) and [Simon Willison's definition](https://simonwillison.net/2025/Sep/18/agents/).
+- **Agent Card:** A JSON document in which an A2A agent describes its identity, capabilities, endpoints and security requirements, conventionally served at `/.well-known/agent-card.json`. [Protocols](Protocols#agent-discovery)
 - **Agent–computer interface (ACI):** The tools, commands and feedback formats an agent uses to operate software, designed for a model rather than a human. The term was introduced by the SWE-agent paper, which showed that interface design strongly affects agent performance. [SWE-agent](https://arxiv.org/abs/2405.15793)
 - **Agent loop:** The cycle at the core of an agent: the model receives context, decides on an action (usually a tool call), the harness executes it and returns the result, and the cycle repeats until a stopping condition. Anthropic summarises it as "gather context, take action, verify work, repeat". [Anthropic](https://claude.com/blog/building-agents-with-the-claude-agent-sdk)
 - **Agentic:** Describes a system that has agent-like properties to some degree, such as autonomy, tool use or multi-step planning. Popularised by Andrew Ng to avoid a binary agent/non-agent distinction. [The Batch](https://www.deeplearning.ai/the-batch/issue-253/)
@@ -136,6 +137,9 @@ This glossary defines terms that are common in agentic AI, as used in October 20
 
 ## W
 
+- **Web Bot Auth:** An approach, now an IETF working group, in which bots and agents sign their HTTP requests (RFC 9421) so websites can verify who is calling. [Protocols](Protocols#agent-identity-and-authorisation)
+- **WebMCP:** A proposed browser API that lets a web page expose structured tools directly to an in-browser AI agent. [Protocols](Protocols#other-notable-efforts)
+- **Well-known URI:** A standard path under `/.well-known/` (RFC 8615) where a site publishes metadata; several agent-discovery proposals use one, such as `agent-card.json` or `ard.json`. [RFC 8615](https://www.rfc-editor.org/rfc/rfc8615)
 - **Workflow:** In Anthropic's and OpenAI's usage, a system in which LLMs and tools follow predefined code paths, as opposed to an agent that directs its own process. [Anthropic](https://www.anthropic.com/engineering/building-effective-agents) · see [Agent](Agent#workflow-versus-agent)
 
 ---

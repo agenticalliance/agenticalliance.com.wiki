@@ -100,6 +100,7 @@ Tracing records each model call, tool call and intermediate step of an agent run
 |---|---|---|
 | **OWASP Top 10 for Agentic Applications** | Peer-reviewed list of the main risks specific to autonomous agents (ASI01–ASI10), covering goal hijacking, tool misuse, identity and privilege abuse, supply chain, unexpected code execution, memory poisoning, inter-agent communication, cascading failures, human–agent trust and rogue agents; first edition published December 2025 | [OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) |
 | **OWASP Top 10 for LLM Applications** | The baseline list of LLM application risks, led by prompt injection, sensitive-information disclosure and excessive agency | [OWASP](https://genai.owasp.org/llm-top-10/) |
+| **MCP server supply chain** | MCP servers launched with `npx …@latest` update silently inside coding assistants. The independent [Shopify Dev MCP changelog](https://github.com/frmoretto/shopify-dev-mcp-changelog) documents unannounced breaking changes, growing telemetry and context size in one widely used server; pin versions and review diffs before upgrading | [Example](https://frmoretto.github.io/shopify-dev-mcp-changelog/) |
 | **MITRE ATLAS** | Knowledge base of adversary tactics and techniques against AI systems, modelled on ATT&CK | [Site](https://atlas.mitre.org/) |
 | **Simon Willison: the "lethal trifecta"** | Widely cited framing: an agent with access to private data, exposure to untrusted content and a way to communicate externally can be made to exfiltrate data | [Post](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) |
 | **Design patterns for securing LLM agents against prompt injection** | Paper describing architectural patterns (plan-then-execute, dual LLM, action selector and others) that constrain what injected text can cause | [Paper](https://arxiv.org/abs/2506.08837) |
@@ -123,6 +124,8 @@ Tracing records each model call, tool call and intermediate step of an agent run
 | **Llama Guard / Prompt Guard (PurpleLlama)** | Meta's open safety classifiers for content moderation and prompt-injection/jailbreak detection, plus LlamaFirewall for agents | [Repo](https://github.com/meta-llama/PurpleLlama) |
 | **gpt-oss-safeguard** | OpenAI's open-weight reasoning models that classify content against a developer-written policy | [Hugging Face](https://huggingface.co/openai/gpt-oss-safeguard-120b) |
 | **Presidio** | Detection and redaction of personally identifiable information in text, images and structured data | [Repo](https://github.com/data-privacy-stack/presidio) |
+
+| **Hardstop** | Pre-execution check for coding agents: validates every shell command and file read against a published set of detection patterns, blocking destructive commands and credential access, and fails closed when uncertain. CC BY 4.0 | [Repo](https://github.com/frmoretto/hardstop) · [Patterns](https://github.com/frmoretto/hardstop-patterns) |
 
 ⚠️ Protect AI's LLM Guard was archived in 2026.
 

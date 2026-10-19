@@ -110,7 +110,9 @@ The most contested area of the stack. Protocols divide roughly into **checkout**
 | **Mastercard Agent Pay** | Mastercard's agentic commerce programme using tokenised *agentic tokens* for registered agents, with Web Bot Auth for agent recognition. | [Site](https://www.mastercard.com/us/en/business/artificial-intelligence/mastercard-agent-pay.html) |
 | **Verifiable Intent** | Open draft specification (v0.1) for tamper-evident delegation chains (identity, intent, action) using SD-JWT credentials, binding an agent's purchase to limits a human approved; includes mappings for AP2, ACP and UCP. Associated with Mastercard and contributed to FIDO Alliance work. | [Site](https://verifiableintent.dev) |
 
-See also Cloudflare's [overview](https://blog.cloudflare.com/secure-agentic-commerce/) of how Visa, Mastercard and American Express use Web Bot Auth, and the Agentic Commerce working group of the [Agentic AI Foundation](https://aaif.io).
+**Product identity.** Agents also need to identify *what* they are buying. [GS1 Digital Link](https://ref.gs1.org/standards/digital-link/uri-syntax/) (URI syntax 1.7.0, ratified August 2026) is the ratified route for expressing product identifiers such as GTINs as web URLs. The joint [W3C / GS1 workshop *E-commerce for Humans and AI Agents*](https://www.w3.org/2026/ecommerce-agents/) (Zurich, September 2026) gathered position statements on product identity, seller-side publishing and agent trust.
+
+See also Cloudflare's [overview](https://blog.cloudflare.com/secure-agentic-commerce/) of how Visa, Mastercard and American Express use Web Bot Auth, and the [Agentic Commerce Working Group](https://github.com/aaif/wg-agentic-commerce) of the Agentic AI Foundation.
 
 ## Agent identity and authorisation
 
@@ -137,7 +139,14 @@ There is no single agent-identity standard yet. Work splits between extending OA
 | **OASF and Agent Directory (AGNTCY)** | The Open Agentic Schema Framework describes an agent's skills, domains and locators in a standard schema; the AGNTCY Agent Directory is a distributed store for these records. | [OASF](https://github.com/agntcy/oasf) · [Directory](https://github.com/agntcy/dir) |
 | **Project NANDA** | MIT Media Lab-led research effort on an "Internet of agents": a lightweight NANDA Index pointing to verifiable *AgentFacts*, interoperating with MCP, A2A and NLWeb. Run as a multi-institution pilot. | [Site](https://nanda.media.mit.edu) · [Repo](https://github.com/projnanda/projnanda) |
 | **Agent Name Service (ANS)** | Individual IETF draft for a DNS-inspired, PKI-backed agent naming and resolution service. | [Datatracker](https://datatracker.ietf.org/doc/draft-narajala-ans/) |
+| **MCP Server Cards** | Static metadata document describing a remote MCP server well enough for a client to discover and connect to it, without listing its tools. SEP-2127 was merged in October 2026; the extension itself is still marked experimental. | [Repo](https://github.com/modelcontextprotocol/ext-server-card) |
+| **AI Catalog** | Common catalogue format for heterogeneous AI artifacts (MCP servers, A2A agents and others), developed jointly by members of several protocol communities in a Linux Foundation working repository; pre-1.0. | [Spec](https://ai-catalog.io/) · [Repo](https://github.com/Agent-Card/ai-catalog) |
+| **Agentic Resource Discovery (ARD)** | Federated, domain-anchored specification for cataloguing and searching agentic resources (MCP servers, Agent Cards, skills, APIs) via a manifest at `/.well-known/ard.json`; v0.91, status "Proposal". | [Site](https://agenticresourcediscovery.org/) · [Repo](https://github.com/ards-project/ard-spec) |
+| **DNS-AID** | Individual IETF draft for publishing AI agents in the DNS so that other agents can discover them. | [Datatracker](https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/) |
+| **IETF DAWN** (*Discovery of Agents With Names*) | Proposed IETF working group on discovering public properties of AI resources on local networks and the internet. Its charter entered external review in October 2026. | [Charter](https://datatracker.ietf.org/doc/charter-ietf-dawn/) |
 | **llms.txt** | A proposal (Answer.AI, 2024) for a Markdown file at `/llms.txt` summarising a site and linking to LLM-friendly documentation. Widely published by documentation sites; not a formal standard and not consistently consumed by crawlers. | [Site](https://llmstxt.org) · [Repo](https://github.com/AnswerDotAI/llms-txt) |
+
+Discovery is fragmented: at least eight well-known paths or publication mechanisms are in circulation, and as of October 2026 only A2A's `agent-card.json` is in the IANA well-known URI registry ([source](https://frmoretto.github.io/agentic-standards-map/)).
 
 ## Other notable efforts
 
@@ -149,6 +158,9 @@ There is no single agent-identity standard yet. Work splits between extending OA
 | **Open Agent Specification (Agent Spec)** | Oracle-led declarative, framework-agnostic language for describing agents and workflows so they can be ported between runtimes. | [Docs](https://oracle.github.io/agent-spec/) · [Repo](https://github.com/oracle/agent-spec) |
 | **Agent Protocol (LangChain)** | Framework-agnostic API for serving agents (runs, threads, store), implemented by LangGraph Platform. Distinct from the older AI Engineer Foundation "Agent Protocol", which has seen little activity since 2025. | [Repo](https://github.com/langchain-ai/agent-protocol) |
 | **IETF Agent Communication Protocols (`agentproto`)** | IETF working group (Applications and Real-Time Area) chartered to define a baseline agent dialogue-management protocol and reference architecture that binds to existing IETF protocols, without replacing application-level protocols such as A2A or MCP. Milestones run to 2028. | [WG](https://datatracker.ietf.org/group/agentproto/about/) |
+| **WebMCP** | Browser API proposal from the W3C Web Machine Learning Community Group that lets a web page expose structured tools to AI agents running in the browser, instead of agents driving the UI. Available as an early preview in Chrome. | [Spec](https://webmachinelearning.github.io/webmcp/) · [Repo](https://github.com/webmachinelearning/webmcp) · [Chrome blog](https://developer.chrome.com/blog/webmcp-epp) |
+| **W3C Agentic Web Working Group** (draft charter) | Proposed W3C Working Group to develop specifications that let web pages and applications be used by LLMs and agents: site capabilities, agent identity and delegation, permissions. WebMCP is its proposed normative deliverable; the charter is in refinement. | [Draft charter](https://github.com/w3c/charter-drafts/blob/gh-pages/2026/agenticweb-wg.html) |
+| **Layered Agentic Retrieval (LAR)** | Early (v0.1) third-party proposal for a publisher-side manifest at `/.well-known/lar.json` with task-organised plain-text layers that agents read only as deeply as needed. | [Site](https://lar.md) · [Repo](https://github.com/lar-spec/lar) · [Paper](https://doi.org/10.2139/ssrn.6801118) |
 | **W3C AI Agent Protocol Community Group** | W3C community group (formed May 2025) incubating open protocols for agent discovery, identity and collaboration on the web, with ANP as a principal input. Community groups do not produce W3C Recommendations. | [Group](https://www.w3.org/groups/cg/agentprotocol) |
 
 ## Governance bodies
@@ -160,7 +172,7 @@ A directed fund of the Linux Foundation, [announced](https://aaif.io/press/linux
 - **Founding contributors:** Anthropic (MCP), Block (goose) and OpenAI (AGENTS.md).
 - **Platinum members at launch:** Amazon Web Services, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft and OpenAI.
 - **Gold members at launch:** Adyen, Arcade.dev, Cisco, Datadog, Docker, Ericsson, IBM, JetBrains, Okta, Oracle, Runlayer, Salesforce, SAP, Shopify, Snowflake, Temporal, Tetrate and Twilio. Membership has grown substantially through 2026 with further gold and silver members, including financial-services firms.
-- **Working groups** include Agentic Commerce, Identity & Trust, Security & Privacy, and Accuracy & Reliability.
+- **Working groups:** [Agentic Commerce](https://github.com/aaif/wg-agentic-commerce), [Identity & Trust](https://github.com/aaif/wg-identity-and-trust), [Security & Privacy](https://github.com/aaif/wg-security-and-privacy), [Accuracy & Reliability](https://github.com/aaif/wg-accuracy-and-reliability), [Observability & Traceability](https://github.com/aaif/wg-observability-and-traceability), [Governance, Risk & Regulatory](https://github.com/aaif/wg-governance-risk-and-regulatory) and [Workflows & Process Integration](https://github.com/aaif/wg-workflows-and-process-integration), plus a [Common Taxonomy & Landscape](https://github.com/aaif/ws-taxonomy-landscape) workstream.
 
 | Hosted project | Description | Links |
 |---|---|---|
@@ -178,11 +190,19 @@ A directed fund of the Linux Foundation, [announced](https://aaif.io/press/linux
 | Name | Description | Links |
 |---|---|---|
 | **Linux Foundation** | Hosts the AAIF, the [x402 Foundation](https://www.x402.org) and [AGNTCY](https://agntcy.org); A2A was an LF project from June 2025 before moving into the AAIF. | [Site](https://www.linuxfoundation.org) |
-| **IETF** | Working groups `webbotauth` (signed automated traffic) and `agentproto` (agent dialogue management); numerous individual drafts on agent authorisation and naming in the OAuth and other areas. | [Datatracker](https://datatracker.ietf.org) |
-| **W3C** | DID and Verifiable Credentials Recommendations; AI Agent Protocol Community Group. | [Site](https://www.w3.org) |
+| **IETF** | Working groups `webbotauth` (signed automated traffic) and `agentproto` (agent dialogue management), and the proposed `dawn` (agent discovery); numerous individual drafts on agent authorisation and naming in the OAuth and other areas. | [Datatracker](https://datatracker.ietf.org) |
+| **W3C** | DID and Verifiable Credentials Recommendations; AI Agent Protocol and Web Machine Learning Community Groups; draft Agentic Web Working Group charter. | [Site](https://www.w3.org) |
 | **FIDO Alliance** | Since April 2026, technical working groups on agentic authentication and agent-initiated payments, seeded by Google's AP2 and Mastercard's Verifiable Intent. | [Site](https://fidoalliance.org) |
+| **GS1** | Global product-identification standards body; GS1 Digital Link is the ratified route for product identifiers on the web. | [Site](https://www.gs1.org) |
 | **Decentralized Identity Foundation (DIF)** | Trusted AI Agents Working Group on delegated authority and agent identity. | [Working group](https://identity.foundation/working-groups/trusted-agents.html) |
 | **OpenID Foundation** | AI Identity Management Community Group. | [Group](https://openid.net/cg/artificial-intelligence-identity-management-community-group/) |
+
+## Tracking the landscape
+
+| Resource | Description |
+|---|---|
+| [Agentic Standards Map](https://frmoretto.github.io/agentic-standards-map/) | Open, dated and sourced map of who is standardising how agents find, trust and transact with sellers, across W3C, IETF, GS1, UN/CEFACT, the AAIF and the industry protocols. Published as structured data, CC BY 4.0 ([repo](https://github.com/frmoretto/agentic-standards-map), [DOI](https://doi.org/10.5281/zenodo.23357361)). |
+| [ucp-probe](https://github.com/frmoretto/ucp-probe) | Field report and minimal probe of how far an anonymous, unsigned agent gets on live UCP/MCP storefronts. Catalogue reads and carts are open, and checkout stops at a buyer-consent gate. |
 
 ---
 

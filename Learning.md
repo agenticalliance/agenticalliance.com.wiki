@@ -218,6 +218,7 @@ Note: Anthropic's older [anthropics/courses](https://github.com/anthropics/cours
 | *Prompt Engineering for LLMs* (John Berryman and Albert Ziegler, O'Reilly, 2024) | Prompt design from the authors' work on GitHub Copilot, including agentic workflows | [O'Reilly](https://www.oreilly.com/library/view/prompt-engineering-for/9781098153427/) |
 | *Multi-Agent Reinforcement Learning: Foundations and Modern Approaches* (Albrecht, Christianos and Schäfer, MIT Press, 2024) | Textbook on MARL; free PDF from the authors | [marl-book.com](https://www.marl-book.com/) |
 | *Artificial Intelligence: A Modern Approach* (Russell and Norvig, 4th ed.) | The classic textbook; its rational-agent framing predates and informs LLM agents | [aima.cs.berkeley.edu](https://aima.cs.berkeley.edu/) |
+| *Selling to Agents: The Merchant Playbook for Agentic Commerce* (Francesco Marinoni Moretto, Affero Press, 2026) | What merchants need to publish so that agents can discover, understand and buy from them, and how the commerce protocols fit together | [Site](https://sellingtoagents.com) |
 
 ## Newsletters, podcasts and communities
 

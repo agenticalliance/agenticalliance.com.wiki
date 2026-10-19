@@ -3,18 +3,23 @@
 - [[Home]]
 
 **Foundations**
-- [[What Is an Agent?|Agent]]
+- [[What Is an AI Agent?|Agent]]
+- [[Glossary]]
+- [[Learning Resources|Learning]]
+
+**Building agents**
 - [[Frameworks]]
-- [[Protocols]]
+- [[Protocols & Standards|Protocols]]
+- [[Models]]
+- [[Evaluation & Safety|Evaluation]]
 
-**Modalities**
-- [[Audio]]
-
-**Resources**
+**Agents in practice**
+- [[Agent Applications|Applications]]
+- [[Audio & Voice|Audio]]
 - [[Curated Lists|Lists]]
-- [[Sub-Projects|Sub_Projects]]
 
 **Community**
+- [[Sub-Projects|Sub_Projects]]
 - [[Contributing]]
 - [Website](https://agenticalliance.com/)
 - [Reddit](https://www.reddit.com/r/agenticalliance/)

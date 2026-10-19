@@ -13,7 +13,9 @@ This wiki improves through community contributions. Corrections, new entries and
 
 ## Style guide
 
-- **Entry format.** In tables use `Name | one-line description | links`. In bullet lists use `- [Name](url): one-line description`.
+- **Entry format.** In tables use `Name | Description | Links`. Pages may add columns where useful (e.g. *Language*, *Licence*, *Type*, *Status*). In bullet lists use `- [Name](url): one-line description`.
+- **Status markers.** Mark archived projects with ⚠️ and name the successor if there is one. Mark projects with no activity for 18+ months as *stale*, or remove them.
+- **Cross-links.** Link to other wiki pages with relative links, e.g. `[Protocols](Protocols)`.
 - **Link to the primary source.** Prefer the official repository, specification or documentation over blog posts or aggregators.
 - **Be neutral.** Describe what a project does, not how good it is. Avoid marketing language.
 - **Keep it current.** Mark archived or unmaintained projects, and remove entries whose links are dead.

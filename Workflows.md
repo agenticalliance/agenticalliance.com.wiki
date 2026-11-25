@@ -1,5 +1,19 @@
 # Agentic Workflows
 
+```mermaid
+flowchart LR
+  T["A multi-step task"] --> Q{"Who decides the path?"}
+  Q -->|"Code, written in advance"| W["Workflows"]
+  Q -->|"The model, in a loop"| A["Agents"]
+  W --> P1["Pipeline"]
+  W --> P2["Fan-out and voting"]
+  W --> P3["Router"]
+  A --> P4["Orchestrator and workers"]
+  A --> P5["Generator and critic"]
+  A --> P6["Peer handoff"]
+  P1 & P2 & P3 & P4 & P5 & P6 --> H["Human checkpoints"]
+```
+
 An **agentic workflow** is a way of arranging LLM calls, tools and agents so that together they complete a multi-step task. Since late 2024 the major vendors have each published a catalogue of such patterns. They mostly use different names for the same few shapes: a fixed pipeline, a parallel fan-out, a router, a central orchestrator, a generator–critic loop and a peer handoff. This page cross-walks those catalogues, shows how practitioners coordinate multi-agent work through files and git, traces the patterns' pre-LLM ancestors, and collects documented failure modes. For definitions of "agent" itself, see [Agent](Agent); for implementations, see [Frameworks](Frameworks).
 
 **Contents:** [Workflows versus agents](#workflows-versus-agents) · [Core patterns](#core-patterns) · [Multi-agent coordination in practice](#multi-agent-coordination-in-practice) · [Classic roots](#classic-roots) · [Failure modes](#failure-modes) · [Choosing a pattern](#choosing-a-pattern) · [Further reading](#further-reading)

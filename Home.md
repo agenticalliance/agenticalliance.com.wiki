@@ -13,6 +13,7 @@ This wiki is the Alliance's shared knowledge base: a curated, sourced and regula
 | Page | What you'll find |
 |---|---|
 | [What Is an AI Agent?](Agent) | Definitions from industry, academia and standards bodies, levels of autonomy, core architecture and design patterns |
+| [Agentic Workflows](Workflows) | Core patterns cross-walked across vendors, file- and git-based multi-agent coordination, classic roots, failure modes and how to choose |
 | [Glossary](Glossary) | Key terms from A2A to workflow, each defined in a sentence or two |
 | [Learning Resources](Learning) | Foundational papers, essential guides, free courses, books and ways to keep up |
 

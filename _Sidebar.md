@@ -4,6 +4,7 @@
 
 **Foundations**
 - [[What Is an AI Agent?|Agent]]
+- [[Agentic Workflows|Workflows]]
 - [[Glossary]]
 - [[Learning Resources|Learning]]
 

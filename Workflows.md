@@ -34,6 +34,95 @@ The same shapes appear under different names in each catalogue. This cross-walk 
 
 Andrew Ng's four patterns (reflection, tool use, planning, multi-agent collaboration) sit on a different level: tool use and planning are abilities of a single agent, while reflection and multi-agent collaboration are topologies ([The Batch](https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/)).
 
+### The patterns at a glance
+
+**Pipeline (prompt chaining).** Fixed steps, with a programmatic gate between them.
+
+```mermaid
+flowchart LR
+  IN([Input]) --> S1[LLM step 1]
+  S1 --> G{Gate}
+  G -- pass --> S2[LLM step 2]
+  G -- fail --> X([Stop or retry])
+  S2 --> OUT([Output])
+```
+
+**Fan-out (parallelization, sectioning).** Independent parts run at once and are combined.
+
+```mermaid
+flowchart LR
+  IN([Task]) --> SP[Split]
+  SP --> A[Worker A]
+  SP --> B[Worker B]
+  SP --> C[Worker C]
+  A --> M[Combine]
+  B --> M
+  C --> M
+  M --> OUT([Result])
+```
+
+**Voting.** The same task runs several times; the answers are compared.
+
+```mermaid
+flowchart LR
+  IN([Same task]) --> R1[Run 1]
+  IN --> R2[Run 2]
+  IN --> R3[Run 3]
+  R1 --> V{Vote}
+  R2 --> V
+  R3 --> V
+  V --> OUT([Majority answer])
+```
+
+**Router.** Classify the input, then send it to one specialised handler.
+
+```mermaid
+flowchart LR
+  IN([Input]) --> R{Router}
+  R -- easy --> A[Small model]
+  R -- hard --> B[Large model]
+  R -- billing --> C[Billing agent]
+  A --> OUT([Answer])
+  B --> OUT
+  C --> OUT
+```
+
+**Orchestrator-workers.** A lead model decides the subtasks at run time and synthesises the results.
+
+```mermaid
+flowchart TD
+  IN([Task]) --> O[Orchestrator]
+  O -- "subtask (chosen at run time)" --> W1[Worker 1]
+  O --> W2[Worker 2]
+  O --> W3[Worker 3]
+  W1 --> S[Orchestrator synthesises]
+  W2 --> S
+  W3 --> S
+  S --> OUT([Result])
+```
+
+**Generator and critic (evaluator-optimizer).** Draft, critique, revise, with an iteration cap.
+
+```mermaid
+flowchart LR
+  IN([Task]) --> G[Generator drafts]
+  G --> C{Critic: good enough?}
+  C -- "no: feedback" --> G
+  C -- yes --> OUT([Output])
+  C -- "cap reached" --> H([Stop, flag for review])
+```
+
+**Peer handoff.** Control and the conversation pass from one specialist to the next, with no supervisor.
+
+```mermaid
+flowchart LR
+  U([User]) --> T[Triage agent]
+  T -- "handoff + conversation" --> B[Billing agent]
+  B -- "handoff + conversation" --> S[Support agent]
+  S --> U
+```
+
+
 ---
 
 ## Multi-agent coordination in practice
@@ -51,6 +140,20 @@ The best-documented long-running setups keep their state in files or git rather 
 | **AGENTS.md** | A file of standing rules and build instructions that coding agents read on start. Released by OpenAI in August 2025, donated to the Linux Foundation's Agentic AI Foundation in December 2025, which reports (self-reported) 60,000+ projects using it. | [Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) |
 | **Planner, worker, judge** | Planners create tasks, workers each do one task and push without coordinating, and a judge decides each cycle whether to continue. | Cursor's browser build, vendor-reported at over 1M lines of code ([Cursor](https://cursor.com/blog/scaling-agents)) |
 
+Taken together, most of these setups share one loop: claim a task, work it in isolation, test it, pass a human gate, and record it as done.
+
+```mermaid
+flowchart LR
+  Q[(Task queue)] --> CL{"Claim: write lock file"}
+  CL -- "already locked" --> Q
+  CL -- claimed --> W[Worker agent]
+  W --> T{Tests pass?}
+  T -- no --> W
+  T -- yes --> H{Human gate}
+  H -- reject --> Q
+  H -- approve --> D[("DONE ledger, progress file, git commit")]
+```
+
 ### Lessons reported
 
 - **Isolation first.** "Two teammates editing the same file leads to overwrites. Break the work so each teammate owns a different set of files." ([Claude Code docs](https://code.claude.com/docs/en/agent-teams)). Osmani's rule is "one file, one owner" ([source](https://addyosmani.com/blog/code-agent-orchestra/)).
@@ -66,6 +169,19 @@ The best-documented long-running setups keep their state in files or git rather 
 ## Classic roots
 
 Almost every named topology has a 1970s–2000s ancestor. What is new is the component: the worker is now stochastic, driven by natural language, and priced per token. A small bridge literature makes this link explicitly, including [Bădică et al. 2025](https://arxiv.org/abs/2509.02515) and [*A Unified Narrative of the Web of Agents*](https://arxiv.org/abs/2507.10644). The mappings below are interpretations, not settled fact.
+
+```mermaid
+timeline
+  title From classic multi-agent systems to LLM agents
+  1970s : Hearsay-II blackboard : Actor model, 1973
+  1980 : Contract Net Protocol
+  1985 : Linda tuple spaces
+  1995 : BDI agents : KQML and FIPA ACL messages
+  2001 : Semantic Web agents
+  2003 : Erlang OTP supervisors
+  2004 : MapReduce
+  2024-26 : LLM workflow patterns : MCP and A2A protocols
+```
 
 | Modern pattern | Ancestor | What is new with LLMs |
 |---|---|---|
@@ -91,6 +207,16 @@ The net effect is to move the hard problem from *routing messages correctly*, wh
 | **Context loss** | Two parallel sub-agents made conflicting style assumptions: "actions carry implicit decisions". Recommends sharing full traces, or a single-threaded agent. | [Cognition](https://cognition.com/blog/dont-build-multi-agents) |
 | **Context files** | LLM-generated context files cut task success by 2–3% and raised cost by over 20%; developer-written ones raised success by about 4%, at up to 19% extra cost. | [arXiv 2602.11988](https://arxiv.org/abs/2602.11988); [Osmani](https://addyosmani.com/blog/agents-md/) |
 | **Over-spawning and false "done"** | Spawning 50 sub-agents for simple queries; vague delegation causing duplicated work; declaring the project finished too early; marking features done without end-to-end tests. | [Anthropic research](https://www.anthropic.com/engineering/multi-agent-research-system); [Anthropic harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) |
+
+MAST's three categories, by approximate share of the annotated failures:
+
+```mermaid
+pie
+  title MAST failure categories, approximate share
+  "System design" : 44
+  "Inter-agent misalignment" : 32
+  "Task verification" : 24
+```
 
 ### Cost
 
